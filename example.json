@@ -1,0 +1,67 @@
+{
+  "request": {
+    "opening": [
+      {
+        "account": "cash",
+        "signed_debit_cents": 1000
+      },
+      {
+        "account": "equity",
+        "signed_debit_cents": -1000
+      }
+    ],
+    "entries": [
+      {
+        "id": "x",
+        "postings": [
+          {
+            "account": "cash",
+            "side": "debit",
+            "cents": 100
+          }
+        ]
+      },
+      {
+        "id": "y",
+        "postings": [
+          {
+            "account": "revenue",
+            "side": "credit",
+            "cents": 100
+          }
+        ]
+      }
+    ]
+  },
+  "result": {
+    "opening_delta_cents": 0,
+    "closing_delta_cents": 0,
+    "entry_imbalances": [
+      {
+        "id": "x",
+        "delta_cents": 100
+      },
+      {
+        "id": "y",
+        "delta_cents": -100
+      }
+    ],
+    "accounts": [
+      {
+        "account": "cash",
+        "debit_cents": 1100,
+        "credit_cents": 0
+      },
+      {
+        "account": "equity",
+        "debit_cents": 0,
+        "credit_cents": 1000
+      },
+      {
+        "account": "revenue",
+        "debit_cents": 0,
+        "credit_cents": 100
+      }
+    ]
+  }
+}
